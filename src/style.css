@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap");
+
+@theme {
+  --container-content: 1440px;
+
+  --color-primary: #1A1E89;
+  --color-accent: #f59e0b;
+  --color-accent-dark: #d97706;
+  --color-neutral: #64748b;
+
+  --font-sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-logo: var(--font-sans);
+
+  --bch-btn-radius: 260px;
+  --bch-btn-px: 16px;
+  --bch-btn-py: 8px;
+  --bch-btn-gap: 12px;
+  --bch-btn-w: 170px;
+  --bch-btn-h: 40px;
+  --bch-btn-font-size: 12px;
+  --bch-btn-font-weight: 600;
+
+  --bch-btn-primary-bg: #00DBDC;
+  --bch-btn-primary-text: #0A1861;
+  --bch-btn-primary-bg-hover: color-mix(in srgb, var(--bch-btn-primary-bg) 88%, black);
+
+  --bch-btn-secondary-bg: transparent;
+  --bch-btn-secondary-text: #ffffff;
+  --bch-btn-secondary-border: #ffffff;
+  --bch-btn-secondary-bg-hover: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  html { font-family: var(--font-sans); }
+  body { @apply antialiased; }
+}
+
+@utility font-logo {
+  font-family: var(--font-logo);
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+
+    gap: var(--bch-btn-gap);
+    padding: var(--bch-btn-py) var(--bch-btn-px);
+    height: var(--bch-btn-h);
+    width: var(--bch-btn-w);
+    border-radius: var(--bch-btn-radius);
+
+    border: 1px solid transparent;
+    font-size: var(--btn-font-size, var(--bch-btn-font-size));
+    line-height: var(--btn-line-height, 1.2);
+    font-weight: var(--btn-font-weight, var(--bch-btn-font-weight));
+    white-space: nowrap;
+    text-decoration: none;
+
+    transition:
+      background-color .15s ease,
+      color .15s ease,
+      border-color .15s ease,
+      box-shadow .15s ease;
+  }
+
+  .btn:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px rgba(255,255,255,.9),
+      0 0 0 4px var(--btn-bg, var(--color-primary));
+  }
+
+  .btn-primary {
+    --btn-bg:   var(--bch-btn-primary-bg);
+    --btn-text: var(--bch-btn-primary-text);
+
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: transparent;
+  }
+  .btn-primary:hover {
+    background: var(--bch-btn-primary-bg-hover);
+  }
+
+  .btn-secondary {
+    --btn-bg:     var(--bch-btn-secondary-bg);
+    --btn-text:   var(--bch-btn-secondary-text);
+    --btn-border: var(--bch-btn-secondary-border);
+
+    background: transparent;
+    color: var(--btn-text);
+    border: 1px solid var(--btn-border);
+  }
+  .btn-secondary:hover {
+    background: var(--bch-btn-secondary-bg-hover);
+  }
+
+  .btn-block { width: 100%; }
+}

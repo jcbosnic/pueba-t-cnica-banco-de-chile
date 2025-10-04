@@ -1,0 +1,52 @@
+.hero {
+  --hero-radius: 70px;
+  --hero-min-h: 584px;
+
+  --hero-bg-top: #3E48FF;
+  --hero-bg-bottom: #15208F;
+
+  --shape-w: 680px;
+  --shape-right: -50px;
+  --shape-bottom: 130px;
+
+  position: relative;
+  border-radius: 0 0 var(--hero-radius) var(--hero-radius);
+  overflow: hidden;
+  min-height: var(--hero-min-h);
+
+  background-image:
+    url("@/assets/images/bg-shape.png"),
+    radial-gradient(120% 60% at 70% 0%, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg, var(--hero-bg-top) 0%, var(--hero-bg-bottom) 100%);
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size:
+    var(--shape-w) auto, 100% 100%, 100% 100%;
+  background-position:
+    right var(--shape-right) bottom var(--shape-bottom),
+    70% 0,
+    center;
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero {
+    --shape-w: 420px;
+    --shape-right: -124px; 
+    --shape-bottom: 250px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    --shape-w: 420px;
+    --shape-right: -132px;
+    --shape-bottom: 450px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    --shape-w: 760px;
+    --shape-right: -60px;
+    --shape-bottom: 140px;
+  }
+}

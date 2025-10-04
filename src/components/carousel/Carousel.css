@@ -1,0 +1,89 @@
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(26, 30, 137, 0.9);
+}
+
+.slide-text-enter-from { transform: translateY(28px); opacity: 0; }
+.slide-text-leave-to   { transform: translateY(-20px); opacity: 0; }
+.slide-text-enter-active,
+.slide-text-leave-active {
+  transition: transform 520ms cubic-bezier(.2,.65,.3,1), opacity 520ms ease;
+}
+
+.slide-image-enter-from { transform: translateX(40px); opacity: 0; }
+.slide-image-leave-to   { transform: translateX(-28px); opacity: 0; }
+.slide-image-enter-active,
+.slide-image-leave-active {
+  transition: transform 560ms cubic-bezier(.2,.65,.3,1), opacity 560ms ease;
+}
+
+.img-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    90deg,
+    rgba(26, 30, 137, 0.00) 0%,
+    rgba(26, 30, 137, 0.08) 55%,
+    rgba(26, 30, 137, 0.16) 100%
+  );
+  opacity: 0;
+  animation: gradientFade 560ms ease forwards;
+}
+
+@keyframes gradientFade {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.carousel-text {
+  max-width: 60ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+:root {
+  --carousel-h-mobile: 750px;  
+  --carousel-h-tablet:  450px;  
+  --carousel-h-desktop: 560px; 
+
+  --carousel-img-h-mobile: 300px;
+  --carousel-img-h-tablet: 350px;
+  --carousel-img-h-desktop: 531px;
+}
+
+.carousel-fixed {
+  height: var(--carousel-h-mobile);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .carousel-fixed { height: var(--carousel-h-tablet); }
+}
+@media (min-width: 1024px) {
+  .carousel-fixed { height: var(--carousel-h-desktop); }
+}
+
+.carousel-fixed > .grid { height: 100%; }
+
+.carousel-img {
+  height: var(--carousel-img-h-mobile) !important;
+  width: auto;              
+  max-width: 100%;        
+  object-fit: cover;
+  border-radius: 0.75rem;  
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .carousel-img {
+    height: var(--carousel-img-h-tablet) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel-img {
+    height: var(--carousel-img-h-desktop) !important;
+  }
+}
